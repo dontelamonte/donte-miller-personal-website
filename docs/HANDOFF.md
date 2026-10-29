@@ -12,7 +12,7 @@ Record-keeping and GitHub rules are in `CLAUDE.md` in this folder (added October
 
 ## Current status
 
-**Readability Phase 4 is live** (October 29, 2026, `main` merge `7a10bb20bf26d6fca3c15b177bec1b9a41969bfb`): readable panels and readers.
+**Readability Phase 4 rolled back** (October 29, 2026) on branch `claude/mobile-table-textbox-layout-3cu944`, commit `9151aca`, cache `readability-10`. Not yet on `main`; the live site still runs Phase 4 until Donte approves pushing the revert to `main`.
 
 **Readability release is live** (October 29, 2026, `main` merge `c7a581c7f279ec54978a16da4e5690f2f31e9d75`): lighter blue text style and phone plaque buttons, on top of version 31. See the Change log.
 
@@ -228,7 +228,7 @@ The continuous-scroll fix above supersedes the fresh-gesture requirement describ
 
 ## Exact next action
 
-Updated October 29, 2026: (1) v31 is released; Donte to review it on their own devices. (2) Readability: Phases 1–4 are live; remaining is Phase 5 (scroll through every reader end to end, then a real iPhone and Android check). (3) Continue `environment-audit.md` production order step 2: living-room hero furniture. (4) Physical iOS/Android device pass (below) is still outstanding.
+Updated October 29, 2026: (1) v31 is released; Donte to review it on their own devices. (2) Readability: Phase 4 rollback is on branch `claude/mobile-table-textbox-layout-3cu944` awaiting Donte's approval to merge into `main`; Phases 1–3 stay. Any new Phase 4 must keep the table fully visible on phones and keep panels compact. Then Phase 5 (scroll through every reader end to end, then a real iPhone and Android check). (3) Continue `environment-audit.md` production order step 2: living-room hero furniture. (4) Physical iOS/Android device pass (below) is still outstanding.
 
 Earlier milestone, still open: verify all twelve directed room-tab flights and the scroll-guided house tour on physical iOS and Android devices, paying particular attention to the new aspect-responsive walls after orientation changes. The three provisional curriculum samples still need Donte's final lessons and downloadable resources; obtain per-curriculum prices, access terms, and preferred payment provider before enabling purchase controls. Preserve the public Site identity and current room/scroll sequences.
 
@@ -245,6 +245,7 @@ The temporary port-8788 preview server was stopped after publication. Restart it
 
 ## Change log
 
+- October 29, 2026 (Claude Code session): **Readability Phase 4 rolled back** at Donte's request: on phones only part of the table was visible and the text box took up too much space. Reverted merge `7a10bb2` as commit `9151aca` on branch `claude/mobile-table-textbox-layout-3cu944` (pushed; not merged to `main`, not live). Files: `dist/text-styles.css` (Phase 4 rules removed), `dist/index.html` (cache `readability-15` back to `readability-10`). Checks: `npm run check` passed, `npm test` 50/50, `git diff --check` clean. Not verified: browser or device visual QA of the rollback, Vercel preview. Next: Donte approves, then merge to `main` and confirm live.
 - October 29, 2026 (Claude Code session): **Readability Phase 4 is live** at Donte's explicit request ("Release it"). Merged `readability-phase-4` into `main` as `7a10bb20bf26d6fca3c15b177bec1b9a41969bfb` and pushed. Before pushing: `npm run check` passed; `npm test` 50/50; `git diff --check` clean. Vercel commit status `success`. Verified live on `https://www.dontelamonte.com` at 390×844: page loads `text-styles.css?v=readability-15` containing the Phase 4 rules. In the report, section labels are 11 px, body text 15 px, page footer 11 px and reading-header tabs 13 px, with no header overflow. In the Village Micro Fund panel, the lead is 22 px, body 15 px, footer 11 px and fits. No console errors. Not re-checked live: other readers, desktop, the full scroll-through, real devices. Rollback: revert `7a10bb2` on `main` and push, or promote the previous Vercel deployment.
 - October 29, 2026 (Claude Code session): **Readability Phase 4** on branch `readability-phase-4` (`ef6ad009ade51e7dd65cedfcf8937a560970b599`, Vercel preview `success`; not merged, not live). `dist/text-styles.css` (cache `readability-15`):
   - Labels raised from 6–10 px to at least 11 px: reader, course and sketchpad toolbars; mastheads; folios; page footers; section eyebrows; panel headers and footers.
